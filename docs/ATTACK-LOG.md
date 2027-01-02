@@ -755,3 +755,19 @@ Selberg 1943 的"几乎处处短区间"是对 `x` 的**勒贝格**平均，不�
 
 **结论（不留"下一轮做"）**：正权半段 `h\le L/2` 就是平均孪生素数本身；三条路给的死点分别是
 `d`-权/门槛（1）、缺 Type II（2）、筛常数 4（3）。**这一轮没有新定理**，只是把"`\Phi_+` 是主项"变成了正面战场。
+
+
+---
+
+## §48（第三十二轮，2027-01-03 01:38–）用已证 RH 直接给 `S(\alpha)` 的逐点上界：不够
+
+**试**：`S(\alpha)=\sum_{n\le X}\Lambda(n)e(n\alpha)`。由 RH（已证）`E_\psi(t)=\psi(t)-t=O(\sqrt t\log^2t)`，分部求和：
+`S(\alpha)=\int_1^Xe(\alpha t)dt+E_\psi(X)e(X\alpha)-2\pi i\alpha\int_1^XE_\psi(t)e(t\alpha)dt`，
+`\alpha\le\xi=1/L` 时 `|S(\alpha)|\le|M(\alpha)|+\sqrt XL^2+2\pi\xi\cdot(2/3)X^{3/2}L^2\ll|M|+X^{3/2}L`。
+于是 `S(X,\xi)=\int_{|\alpha|\le\xi}|S|^2\le2\xi\,(X^{3/2}L)^2\asymp X^3L`——**比主项 `2.68X` 大 `X^2L` 倍**。
+**死点**：RH 的 `\sqrt X` 是逐点 `\psi` 的误差；`X^{3/2}` 经 `\alpha`-积分变成 `X^3L`。要压到 `X` 需要 `E_\psi` 的 `L^2` 只有 `\sqrt X`（真值 `\sqrt{X\log}`）且 `\alpha`-积分不放大——即需要 `\int|E_\psi|^2` 的均方控制，不是 RH 的逐点位。
+
+**另一个试**：能不能绕开"几乎处处 `h`"（MRT）直接对**加权和** `\sum_{h\le H}w(h)E(h)` 做 MRT 型方法？MRT 的定理形式是"除 `\ll HL^{-A}` 个 `h` 外"，其证明最后用的是"对 `h` 的二阶矩 + Chebyshev"。
+若把"二阶矩"换成"对 `w` 的加权矩"，则支出的是 `\sum_h w(h)^2`（不是 `\sum_h1`）——形式上更小，
+但 MRT 的 mean-value 估计是 `\sum_{h\le H}|E(h)|^2\ll H X^2L^{-A}` 级别，加权后 `\sum_h w(h)^2E(h)^2` 需要 `w` 的 `L^\infty` 信息，拿到的常数仍是 `X^{...}` 级。
+**没有把"几乎处处"变成"加权和"的现成机制。**（记录：这是 MRT 与我们的 `\Phi` 之间的精确缝隙。）
