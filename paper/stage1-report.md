@@ -2823,6 +2823,21 @@ Selberg（RH 下）：若 `h/(\log x)^2\to\infty`，则对几乎所有 `x`，`\p
 ⇒ 那个 `h^{\rho-1}` 型的便宜衰减不存在；零点项里的 `h`-依赖是抵消/无衰减的（`E(h)` 对 `h\le4000` 与 `h` 无关）。
 
 **结论**：`E(h)` 的相对涨落 `\asymp0.0018`（`X=10^7`）对所有 `h` 一样；"一致幂节省"这条也没有便宜的来源。
+### 5.4.64 第三十二轮（续）：两条"恰好差一个常数"的观察
+
+**(a) 一致 Hardy–Littlewood ⇒ `(L1)`。** 文献里的"一致版 HL"（"A uniform version of Hardy–Littlewood 1"）：
+对 `1\le h\le x^{1-\varepsilon}` 一致地 `\sum_{n\le x}\Lambda(n)\Lambda(n+h)=\mathfrak S(h)x+O_\varepsilon(x^{1/2+\varepsilon})`。
+它给 `E(h)=O(X^{1/2+\varepsilon})` 一致，于是 `|\Phi|\le2\sum_{h\le X^{8/33}}|E(h)|/h\ll X^{1/2+\varepsilon}\log X=o(X)` ⇒ `(L1)`。
+（即：一致 HL 是我们目标的一个**足够**假设，且比 HL 逐 `h` 强得多。）
+
+**(b) `\Lambda`-权 Selberg 积分 + C–S：又差常数 2。**
+`S_1:=\sum_{h\le H}C(h)=XH+\sum_{m\le X}\Lambda(m)\delta_m`，`\delta_m=\psi(m+H)-\psi(m)-H`。
+C–S：`|\sum_m\Lambda(m)\delta_m|\le(\sum_{m\le X}\Lambda(m))^{1/2}(\sum_{m\le X}\Lambda(m)\delta_m^2)^{1/2}`。
+若 `\sum_{m\le X}\Lambda(m)\delta_m^2\ll XL^2`（Selberg 积分 `\int_X^{2X}\delta^2\asymp HX\log(X/H)=XL^2` 的 `\Lambda`-权类比），
+则上界 `\ll X^{1/2}(XL^2)^{1/2}=XL`。**目标** `S_1=XL/2(1+o)`（`H=L/2`）——上界 `XL` 是目标的 2 倍：
+**又是"常数 2"**（同一堵墙的第三个坐标）。要 `o(XL)` 需要 `\Lambda`-权 Selberg 积分里再省一个 `o(1)`，
+即 `\sum\Lambda\delta^2=(1/2+o(1))` 级——那和 parity 是同一级难度。
+
 ### 5.5 三张脸
 
 | 视角 | 想要 | 无条件能拿到的 | 差 |
