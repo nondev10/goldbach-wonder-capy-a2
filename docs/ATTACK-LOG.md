@@ -724,3 +724,34 @@ Selberg 1943 的"几乎处处短区间"是对 `x` 的**勒贝格**平均，不�
 数值：`X=10^6`、`u=100,1000,5000` 时 `A(u)/(Xu)=-9.6\cdot10^{-5},-1.3\cdot10^{-3},-3.3\cdot10^{-3}`，与 `L^{-A}` 差得远。
 
 **结论**：不是归约，是假设。**动机是"两种平均的混淆"** —— 后来者注意：Selberg/Maier 那一套只在勒贝格平均里。
+
+
+---
+
+## §47（第二十九轮，2027-01-03 00:17–）正权半段 `\Phi_+=2\xi\sum_{h\le L/2}E(h)` 的正面尝试
+
+**对象**：`\Phi=\Phi_++\Phi_{\rm alt}`，`\Phi_+=2\xi\sum_{h\le L/2}E(h)`（`w(h)>0` 的那半），
+`\Phi_{\rm alt}=2\sum_{h>L/2}E(h)\sin(2\pi\xi h)/(\pi h)`（变号）。
+数值（`X=10^8`）：`\Phi_+/X=-0.00025`，总 `\Phi/X=-0.00009` ⇒ 正权半段是主项。**下面只打 `\Phi_+`。**
+
+**目标**：`\sum_{h\le L/2}E(h)=o(X)`，即 `\sum_{h\le H}C(h)=XH(1+o(1))`，`H=L/2`——"平均孪生"在最短端点。
+
+**三条正面路（都做到底、都给死点）**
+
+1. **Selberg 方差积分**：`\int_X^{2X}(\psi(x+H)-\psi(x)-H)^2dx` 的经典渐近（Selberg 1943）展开后权是 `(H-d)`（`J(X,h)` 型）。
+   它只有 `H\ge L^{2+\varepsilon}`（= Selberg 门槛，§5.4.58）；`H=L/2` 不在其中。
+   **死点**：`d`-权 ≠ 我们的 `1`-权（§5.4.57），而且门槛差 `L`。
+2. **双 Vaughan**：`\Lambda(n)` 先 Vaughan 分解，`\nu(n)=\psi(n+H)-\psi(n)`：
+   - `T_1`（Type I）：`\sum_{d\le U}\mu(d)\sum_m\log m\,\nu(dm)`。要 `\sum_{d\le U}\max_a|\psi(dm+H)-\psi(dm)-H|` 的 BV 级界 ⇒ 只需 `U\le X^{1/2-\varepsilon}`（BV，够）。
+   - `T_2`（`dk\le U`，模 `dk\le U^2`）：同样 BV，`U=X^{1/4-\varepsilon}` 够。
+   - `T_3`（`d>U`）：`\sum_{d>U}\mu(d)\sum_{k>U}\Lambda(k)\sum_{m\le X/dk}(\psi(dkm+H)-\psi(dkm)-H)`。
+     平凡界：`\sum_{d>U}\sum_{k>U}\frac{X}{dk}H\cdot\frac{1}{?}` —— 精确地：
+     `\sum_{d>U,k>U,dk\le X}\frac{X}{dk}\cdot H \asymp XH\log^2(X/U)`（这里 `\psi` 的偏差用 `O(H)` 级），
+     与目标 `XH` 同量级 —— **零余量**。要把 `T_3` 压成 `o(XH)` 需要
+     `\psi(m+H)-\psi(m)-H` 在**双线性**族 `m=dkm'` 上的均方/相消 —— 这是"`\Lambda` 的 Type II"，已知无工具（且此处 `H=L/2`，连 `H=X^{1/3}` 的 Mikawa 都够不着）。
+   **死点**：`T_3` 需要一个新 Type II 估计；这就是 parity 墙的 Vaughan 坐标。
+3. **上下筛**：`\Lambda_2(h;X)\le 4XS(h)`（两维 Selberg；Klimov）⇒ `\sum_{h\le H}C(h)\le4XH`——常数 4 vs 目标 1。
+   parity：线性筛内最优。**死点已写死在 §32/§33。**
+
+**结论（不留"下一轮做"）**：正权半段 `h\le L/2` 就是平均孪生素数本身；三条路给的死点分别是
+`d`-权/门槛（1）、缺 Type II（2）、筛常数 4（3）。**这一轮没有新定理**，只是把"`\Phi_+` 是主项"变成了正面战场。
