@@ -771,3 +771,20 @@ Selberg 1943 的"几乎处处短区间"是对 `x` 的**勒贝格**平均，不�
 若把"二阶矩"换成"对 `w` 的加权矩"，则支出的是 `\sum_h w(h)^2`（不是 `\sum_h1`）——形式上更小，
 但 MRT 的 mean-value 估计是 `\sum_{h\le H}|E(h)|^2\ll H X^2L^{-A}` 级别，加权后 `\sum_h w(h)^2E(h)^2` 需要 `w` 的 `L^\infty` 信息，拿到的常数仍是 `X^{...}` 级。
 **没有把"几乎处处"变成"加权和"的现成机制。**（记录：这是 MRT 与我们的 `\Phi` 之间的精确缝隙。）
+
+---
+
+## §49（第三十三轮，03:15）"把 `\psi` 的显式公式代进去"：看起来一步就成，实际是 B2 的墙
+
+`\sum_{h\le H}E(h)=\sum_{n\le X}\Lambda(n)\big[\psi(n+H)-\psi(n)-H\big]`。
+把 `\psi(y)-y=-\sum_\rho y^\rho/\rho-\dots` 形式地代进去：
+
+`=\ -\sum_\rho\frac1\rho\sum_{n\le X}\Lambda(n)\big[(n+H)^\rho-n^\rho\big]`，
+而内层 `\approx \rho H\int_1^X t^{\rho-1}d\Lambda(t)\approx H X^\rho`（分部积分，`\Lambda` 的平均 1）。
+于是 `\sum_{h\le H}E(h)\approx-H\sum_\rho X^\rho/\rho=H\cdot(\text{`\psi` 的误差项})`。
+RH 下 `\sum_\rho X^\rho/\rho=O(\sqrt X\log^2X)` ⇒ 给 `HVX\log^2X=o(XH)` ⇒ `(L1)`，**甚至 RH⇒GC**。
+
+**这是错的**：`\sum_\rho` 与 `\sum_n` 都是条件收敛，不能换序；`\sum_\rho X^\rho/\rho` 的 `O(\sqrt XL^2)`
+本身是"截断后取极限"的结论，对 `n`-依赖的内层和没有统一下降（`H`-依赖的上下限）。
+**死点 = B2（§ROUTES B2）**：对 `\sum_\rho` 的"逐点和的符号"没有控制，换序没有正当性。
+（记下：这条"一行证明"每次看起来都对，必须当场识破。）
